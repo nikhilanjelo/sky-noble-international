@@ -52,8 +52,8 @@ p{margin:0;text-wrap:pretty}
 .link-btn{background:none;border:0;padding:0;color:var(--sky-ink);font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(29,79,192,.35)}
 
 /* Hero: the brand first */
-.hero{padding:clamp(28px,6vw,72px) var(--pad) 28px;text-align:center}
-.hero-logo{margin:0 auto;width:min(640px,86vw)}
+.hero{padding:clamp(24px,4vw,48px) var(--pad) 20px;text-align:center}
+.hero-logo{margin:0 auto;width:min(420px,68vw)}
 .hero-logo img{width:100%;height:auto}
 .hero-line{margin:clamp(18px,3vw,30px) auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:var(--ink2)}
 
