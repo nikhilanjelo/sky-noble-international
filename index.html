@@ -3,278 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sky Noble International | Japanese hybrids imported to Victoria, one landed price</title>
-<meta name="description" content="Browse the Japanese hybrids we can legally import, pick your grade and colour, and get one landed price that includes freight, compliance and roadworthy. Melbourne, Victoria.">
-<meta property="og:title" content="Sky Noble International | Japanese hybrids, landed in Victoria">
-<meta property="og:description" content="Pick the car and your budget. We buy it at auction in Japan and hand it over in Melbourne, complied and roadworthy.">
-<meta property="og:image" content="img/aqua.webp">
+<title>Sky Noble International | Quality Japanese imports for Victoria</title>
+<meta name="description" content="Quality Japanese hybrids, people movers, V8s and Skylines, chosen for your budget and imported to Victoria. We handle the auction, shipping, compliance and roadworthy.">
+<meta property="og:title" content="Sky Noble International | Quality Japanese imports for Victoria">
+<meta property="og:description" content="Set your budget and see the Japanese cars it can bring in. We take care of everything from auction to your driveway.">
+<meta property="og:image" content="img/harrier.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 </head>
 <body>
 
 <header class="top">
-  <a class="mark" href="#top" aria-label="Sky Noble International, home">
-    <img class="logo-img" src="img/logo.png" alt="Sky Noble International" width="350" height="186">
+  <a class="mark" href="index.html" aria-label="Sky Noble International, home">
+    <img class="logo-img" src="img/logo.svg" alt="Sky Noble International" width="2800" height="1488">
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#catalog">Catalog</a>
-    <a href="#match">Find my car</a>
-    <a href="#vans">Vans</a>
-    <a href="#v8">V8</a>
-    <a href="#skyline">Skyline</a>
-    <a href="#why">Why Japan</a>
-    <a href="#cover">What we cover</a>
+    <a href="#cars">Find your car</a>
+    <a href="guide.html">Importing &amp; VicRoads</a>
+    <a href="#how">How it works</a>
+    <a href="#delivered">Delivered cars</a>
   </nav>
-  <a class="btn btn-small" href="#enquire">Get a price</a>
+  <a class="btn btn-small btn-wa" href="https://wa.me/61406926795" target="_blank" rel="noopener">WhatsApp us</a>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
+<!-- HERO: the brand, one line, the budget -->
 <section class="hero">
-  <div class="hero-copy">
-    <h1>Japan's hybrids, landed in Victoria for one agreed price.</h1>
-    <p class="lede">Tell us your budget and we'll show you the best car it buys. We bid at auction in Japan and hand it over in Melbourne about six weeks later, complied and roadworthy. Hybrids first, plus vans, V8s and Skylines.</p>
-    <div class="budget-pick">
-      <span class="bp-label">Your budget, landed in Melbourne</span>
-      <div class="bands" id="heroBands" role="radiogroup" aria-label="Budget"></div>
+  <h1 class="hero-logo"><img src="img/logo.svg" alt="Sky Noble International" width="2800" height="1488"></h1>
+  <p class="hero-line">Quality Japanese cars, chosen for your budget.<br>We take care of everything, from the auction in Japan to your driveway.</p>
+
+  <div class="budget" id="budget">
+    <div class="budget-read">
+      <span class="muted">My budget</span>
+      <output class="mono budget-val" id="budgetVal" for="budgetRange">$25,000</output>
     </div>
-    <div class="hero-actions">
-      <a class="btn" href="#catalog" id="heroGo">Browse the catalog</a>
-      <a class="link" href="#match">Not sure? Answer three questions</a>
-    </div>
+    <input type="range" id="budgetRange" min="15000" max="120000" step="1000" value="25000" aria-label="Budget in Australian dollars">
+    <div class="budget-ends mono"><span>$15k</span><span>$120k +</span></div>
   </div>
-  <figure class="hero-stage">
-    <div class="stage-img">
-      <img id="heroImg" src="img/aqua.webp" alt="Toyota Aqua hybrid in Platinum White Pearl" width="1600" height="1063" fetchpriority="high">
-    </div>
-    <figcaption class="stage-bar">
-      <div>
-        <span class="muted">Toyota Aqua Z, 2021 on</span>
-        <span class="mono" id="heroPrice">from $21,900 landed</span>
-      </div>
-      <div class="swatches" id="heroSwatches" role="radiogroup" aria-label="Paint colour"></div>
-    </figcaption>
-  </figure>
 </section>
 
-<ul class="facts" aria-label="What's included">
-  <li><b>One price</b><span>Car, freight, import costs, compliance and roadworthy. Rego quoted up front</span></li>
-  <li><b>Low kilometres</b><span>Most models are capped under 80,000 km by the import register</span></li>
-  <li><b>Inspection sheet</b><span>Every car comes with its Japanese auction report, translated</span></li>
-  <li><b>About six weeks</b><span>From winning the auction to keys in your hand</span></li>
+<!-- SUGGESTIONS for the chosen budget -->
+<section class="suggest" aria-labelledby="suggestHead">
+  <div class="rail-head">
+    <h2 id="suggestHead"><span id="suggestCount">0</span> cars for <span id="suggestBudget">$25,000</span></h2>
+    <a class="link" href="#cars">See them all</a>
+  </div>
+  <div class="rail" id="suggestRail"></div>
+</section>
+
+<ul class="facts" aria-label="What you get">
+  <li><b>Graded at auction</b><span>Every car's inspection report, translated, before we bid</span></li>
+  <li><b>Complied and roadworthy</b><span>Ready for VicRoads registration</span></li>
+  <li><b>Priced to beat the market</b><span>We aim under the lowest local listing for the same import</span></li>
+  <li><b>About six weeks</b><span>From the auction to keys in your hand</span></li>
 </ul>
 
-<!-- CATALOG -->
-<section class="catalog" id="catalog">
-  <div class="section-head">
-    <h2>What we can bring in</h2>
-    <p>Every model below is on Australia's approved import register. Under each car is the build years and kilometre limit it's approved for: any one built in that range, under that distance, can come in. Prices are indicative and landed in Melbourne.</p>
+<!-- ALL CARS: budget + body type + make, in one place -->
+<section class="cars" id="cars">
+  <div class="cars-head">
+    <h2>Find your car</h2>
+    <div class="cats" id="cats" role="tablist" aria-label="Body type"></div>
+    <div class="chips" id="chips" aria-label="Make and collection"></div>
   </div>
-
-  <div class="filters">
-    <div class="seg" id="collSeg" role="tablist" aria-label="Collection"></div>
-    <div class="chips" id="makeChips" aria-label="Make"></div>
-  </div>
-  <p class="band-note" id="bandNote" aria-live="polite"></p>
-
+  <p class="cars-note" id="carsNote" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <p class="grid-empty" id="gridEmpty" hidden>Nothing matches yet. Try another budget or clear a filter, or <a href="#enquire">tell us what you're after</a> and we'll search the auctions for you.</p>
-</section>
-
-<!-- COLLECTIONS -->
-<section class="coll" id="vans">
-  <div class="section-head">
-    <h2>Vans and people movers</h2>
-    <p>Sliding doors, seven or eight seats, or a whole cargo floor. <span class="hy">Underlined</span> vans are hybrids: Japan builds family vans as hybrids that Australia only ever got in petrol, if at all.</p>
-  </div>
-  <div class="mini-grid" id="railVan"></div>
-  <button type="button" class="link-btn coll-all" data-goto-coll="van">See every van in the catalog</button>
-</section>
-
-<section class="coll coll-dark" id="v8">
-  <div class="section-head">
-    <h2>V8s from Japan</h2>
-    <p>Lexus and Toyota V8s that sold here for two or three times the price, or never came at all. From a $23k LS 600h hybrid to a Century, Japan's state car.</p>
-  </div>
-  <div class="mini-grid" id="railV8"></div>
-  <button type="button" class="link-btn coll-all" data-goto-coll="v8">See every V8 in the catalog</button>
-</section>
-
-<section class="coll" id="skyline">
-  <div class="section-head">
-    <h2>Skyline and GT-R</h2>
-    <p>From a $13k V36 to the R34 GT-R. The Skyline register entry covers cars built up to 2025 with under 80,000 km, and the R34 GT-R comes in under the 25-year rule.</p>
-  </div>
-  <div class="mini-grid" id="railSky"></div>
-  <button type="button" class="link-btn coll-all" data-goto-coll="skyline">See every Skyline in the catalog</button>
-</section>
-
-<!-- INSIDE -->
-<section class="inside" id="inside">
-  <div class="section-head">
-    <h2>Sit inside before you buy</h2>
-    <p>Drag to look around the cabin. Every car we import is right-hand drive, built for Japanese roads that drive on the left like ours.</p>
-  </div>
-  <div class="seg-row"><div class="seg seg-plain" id="insideTabs" role="tablist" aria-label="Car"></div></div>
-  <div class="inside-view" id="insideView"></div>
-  <div class="inside-foot">
-    <p id="insideCap"></p>
-    <button type="button" class="link-btn" id="insideOpen" data-open="aqua">Open this car</button>
-  </div>
-</section>
-
-<!-- THREE QUESTIONS -->
-<section class="match" id="match">
-  <div class="match-inner">
-    <div class="match-side">
-      <h2>Three questions to a shortlist</h2>
-      <p>Answer three questions and we'll pick three cars from the catalog that suit you and your budget.</p>
-      <ol class="match-progress" id="matchProgress" aria-hidden="true"><li></li><li></li><li></li></ol>
-    </div>
-    <div class="match-stage" id="matchStage" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- WHY -->
-<section class="why" id="why">
-  <div class="section-head">
-    <h2>Same car. The version Australia didn't get.</h2>
-    <p>Many cars sold new here as petrol models were built as hybrids for Japan. Importing gets you the hybrid, usually with lower kilometres and for less than the local equivalent.</p>
-  </div>
-
-  <div class="compare" role="table" aria-label="Australian versus Japanese versions">
-    <div class="compare-row compare-head" role="row">
-      <span role="columnheader">Model</span><span role="columnheader">Sold new in Australia</span><span role="columnheader">What we import from Japan</span>
-    </div>
-    <div class="compare-row" role="row"><span role="cell">Honda Jazz</span><span role="cell">Petrol only</span><span role="cell"><button class="inline-open" data-open="fit">Fit e:HEV hybrid</button></span></div>
-    <div class="compare-row" role="row"><span role="cell">Honda HR-V (2015–21)</span><span role="cell">Petrol only</span><span role="cell"><button class="inline-open" data-open="vezel">Vezel Hybrid</button></span></div>
-    <div class="compare-row" role="row"><span role="cell">Nissan X-Trail (T32)</span><span role="cell">Petrol or diesel</span><span role="cell"><button class="inline-open" data-open="xtrail">X-Trail Hybrid</button></span></div>
-    <div class="compare-row" role="row"><span role="cell">Toyota Camry</span><span role="cell">Front-drive hybrid</span><span role="cell"><button class="inline-open" data-open="camry">All-wheel-drive hybrid</button></span></div>
-    <div class="compare-row" role="row"><span role="cell">Small Toyota wagon</span><span role="cell">Never sold</span><span role="cell"><button class="inline-open" data-open="fielder">Corolla Fielder Hybrid</button></span></div>
-    <div class="compare-row" role="row"><span role="cell">7-seat family van under 4.3 m</span><span role="cell">Never sold</span><span role="cell"><button class="inline-open" data-open="sienta">Sienta Hybrid</button></span></div>
-  </div>
-
-  <div class="honest">
-    <div>
-      <h3>Why buy from Japan</h3>
-      <ul class="ticks">
-        <li><b>Hybrid where we got petrol.</b> Lower fuel bills on the same car you already know.</li>
-        <li><b>Low kilometres.</b> Short city commutes and strict Japanese roadworthy inspections (shaken) keep cars in good order.</li>
-        <li><b>You see the condition first.</b> Every auction car is graded by an independent inspector, and we send you that sheet in English before we bid.</li>
-        <li><b>No write-offs.</b> Written-off vehicles can't be imported under Australian rules.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Worth knowing before you buy</h3>
-      <ul class="dashes">
-        <li><b>You wait about six weeks.</b> It's not a car yard. Drive-away today isn't an option.</li>
-        <li><b>Screens may be in Japanese.</b> We can fit an English head unit and an FM band expander. Ask us for the price.</li>
-        <li><b>No new-car factory warranty.</b> Optional used-car warranties are available.</li>
-        <li><b>You choose from auctions, not a lot.</b> We shortlist cars and you approve them before we bid.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- COVER -->
-<section class="cover" id="cover">
-  <div class="section-head">
-    <h2>What your price covers</h2>
-    <p>One landed price covers everything needed to get the car here and make it legal. Registration and insurance are quoted separately, before you pay a deposit, so you know the drive-away number on day one.</p>
-  </div>
-  <div class="cover-grid">
-    <dl class="cover-list">
-      <div><dt>Freight</dt><dd>We truck the car to port in Japan and book it on a roll-on roll-off ship to Melbourne. Port charges, customs clearance, quarantine cleaning and import GST are all in your price.</dd></div>
-      <div><dt>Compliance</dt><dd>Every car is inspected and brought up to Australian standards at a Registered Automotive Workshop, then entered on the Register of Approved Vehicles. Without that it can't be registered. It's in your price, along with the roadworthy certificate.</dd></div>
-      <div><dt>Registration</dt><dd>We quote your Victorian registration, stamp duty and TAC charge up front, and can lodge the paperwork for you so you drive away on plates.</dd></div>
-      <div><dt>Insurance</dt><dd>The car is insured while it's at sea. For the road, we explain your options and get you a comprehensive insurance quote for handover day, so it's covered from the first kilometre.</dd></div>
-    </dl>
-    <div class="receipt" aria-label="Sample quote">
-      <div class="rc-head"><span>Sample quote</span><span class="mono">Toyota Aqua G · 2022</span></div>
-      <ul class="rc-lines">
-        <li><span>Car bought at auction, Japan</span><span class="rc-in">Included</span></li>
-        <li><span>Auction fees and truck to port</span><span class="rc-in">Included</span></li>
-        <li><span>Sea freight to Melbourne, insured at sea</span><span class="rc-in">Included</span></li>
-        <li><span>Customs, import GST, port and quarantine</span><span class="rc-in">Included</span></li>
-        <li><span>Compliance at a Registered Automotive Workshop</span><span class="rc-in">Included</span></li>
-        <li><span>Victorian roadworthy certificate</span><span class="rc-in">Included</span></li>
-      </ul>
-      <div class="rc-total"><span>Landed price</span><span class="mono">$24,500</span></div>
-      <ul class="rc-lines rc-quoted">
-        <li><span>Registration, stamp duty and TAC</span><span>Quoted for you</span></li>
-        <li><span>Comprehensive insurance</span><span>Quoted for you</span></li>
-        <li><span>Warranty, tint, English head unit</span><span>Optional</span></li>
-      </ul>
-      <p class="rc-foot">Indicative. Your real quote is in writing before you pay a deposit.</p>
-    </div>
-  </div>
+  <p class="grid-empty" id="gridEmpty" hidden>Nothing here for that budget yet. Move the budget up, or <a href="https://wa.me/61406926795" target="_blank" rel="noopener">message us on WhatsApp</a> and we'll search the auctions for you.</p>
 </section>
 
 <!-- HOW -->
 <section class="how" id="how">
-  <div class="section-head">
-    <h2>From an auction in Japan to your driveway</h2>
-    <p>About six weeks, start to finish. We keep you updated at every stop.</p>
-  </div>
-  <div class="route" id="route">
-    <div class="route-line"><span class="route-fill" id="routeFill"></span></div>
-    <ol class="stops">
-      <li><span class="wk mono">Week 0</span><h3>Agree the car and the price</h3><p>Pick a model, grade and colour. We agree your landed budget and you pay a deposit.</p></li>
-      <li><span class="wk mono">Week 1</span><h3>We bid at auction</h3><p>We send you matching cars with their inspection sheets. You approve, we bid. We never bid past your number.</p></li>
-      <li><span class="wk mono">Weeks 1–5</span><h3>Japan to Melbourne</h3><p>The car is trucked to port, shipped, and cleared through customs and quarantine.</p></li>
-      <li><span class="wk mono">Weeks 5–6</span><h3>Compliance and roadworthy</h3><p>Complied at a registered workshop and given a Victorian roadworthy certificate.</p></li>
-      <li><span class="wk mono">Week 6</span><h3>Keys in hand</h3><p>Pay the balance, register it, drive it home.</p></li>
-    </ol>
-  </div>
-
-  <div class="includes">
-    <div>
-      <h3>Your landed price includes</h3>
-      <ul class="ticks">
-        <li>The car, bought at auction in Japan</li>
-        <li>Auction fees and transport to the port</li>
-        <li>Sea freight to Melbourne</li>
-        <li>Customs, GST and quarantine clearance</li>
-        <li>Compliance at a registered workshop</li>
-        <li>Victorian roadworthy certificate</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Quoted separately, before your deposit</h3>
-      <ul class="dashes">
-        <li>Registration, stamp duty and TAC charge. We quote them and can lodge them for you</li>
-        <li>Comprehensive insurance for the road</li>
-        <li>Optional warranty and roadside assistance</li>
-        <li>Optional extras such as tinting or an English head unit</li>
-      </ul>
-    </div>
-  </div>
+  <h2>From an auction in Japan to your driveway</h2>
+  <ol class="steps">
+    <li><span class="mono">01</span><h3>Your budget and your car</h3><p>Tell us what you want to spend. We show you what it buys.</p></li>
+    <li><span class="mono">02</span><h3>We find it at auction</h3><p>You see each car's inspection sheet in English and approve it before we bid.</p></li>
+    <li><span class="mono">03</span><h3>Shipped to Melbourne</h3><p>Trucked to port, shipped, and cleared through customs.</p></li>
+    <li><span class="mono">04</span><h3>Complied and roadworthy</h3><p>Brought up to Australian standards at a registered workshop.</p></li>
+    <li><span class="mono">05</span><h3>On the road</h3><p>We walk you through VicRoads registration. You drive it home.</p></li>
+  </ol>
+  <a class="guide-link" href="guide.html">
+    <span><b>Importing &amp; VicRoads guide</b>Why these cars are legal here, the documents VicRoads needs, and every step to registration.</span>
+    <span class="btn btn-ghost">Read the guide</span>
+  </a>
 </section>
 
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="section-head"><h2>Questions people ask us</h2></div>
-  <div class="faq-list">
-    <details><summary>Is it legal to import these cars?</summary><p>Yes. Every model in the catalog is listed on the Specialist and Enthusiast Vehicles (SEVS) register, which is Australia's list of used vehicles approved for import. Each one goes through compliance at a registered automotive workshop before it can be registered.</p></details>
-    <details><summary>How do I know the car isn't damaged?</summary><p>Japanese auction cars are graded by independent inspectors who note every scratch, dent and repair. We send you the inspection sheet in English before we bid, and written-off vehicles can't be imported.</p></details>
-    <details><summary>What if the car I want goes over my budget at auction?</summary><p>We don't bid past your agreed number. We keep looking, and similar cars come up at auction every week.</p></details>
-    <details><summary>Can I get finance?</summary><p>Yes. Ask us when you enquire and we'll point you to a lender who finances imported vehicles.</p></details>
-    <details><summary>Will I be able to get it serviced?</summary><p>Yes. Most of these cars share engines and hybrid systems with models sold here, so any good mechanic who works on Toyota, Honda or Nissan hybrids can service them.</p></details>
-    <details><summary>Don't see the car you want?</summary><p>The catalog shows the most popular hybrids. Hundreds of other models are approved for import. <a href="#enquire">Tell us what you're after</a> and we'll check it for you.</p></details>
+<!-- DELIVERED -->
+<section class="delivered" id="delivered">
+  <div>
+    <h2>Cars we've delivered</h2>
+    <p>Every car we've handed over, with its new owner, is on our Instagram.</p>
   </div>
+  <a class="btn" href="#" id="igLink" target="_blank" rel="noopener">See them on Instagram</a>
 </section>
 
 <!-- ENQUIRE -->
 <section class="enquire" id="enquire">
   <div class="enquire-copy">
-    <h2>Tell us the car and the budget</h2>
-    <p>We'll check what's at auction this week and come back with a landed price. No obligation, and no deposit until you're happy.</p>
+    <h2>Get a price</h2>
+    <p>Tell us the car and your budget. We'll check this week's auctions and come back to you. No deposit until you're happy.</p>
+    <a class="wa-big" href="https://wa.me/61406926795" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span><b>0406 926 795</b>WhatsApp or call, any time</span>
+    </a>
     <div class="shortlist-box" id="shortlistBox"></div>
   </div>
   <form class="form" id="form" novalidate>
@@ -285,9 +119,9 @@
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
     <div class="row2">
       <label>Suburb<input name="suburb" autocomplete="address-level2"></label>
-      <label>Landed budget<input name="budget" id="formBudget" inputmode="numeric"></label>
+      <label>Budget<input name="budget" id="formBudget" inputmode="numeric"></label>
     </div>
-    <label>Cars you're interested in<input name="cars" id="formCars" placeholder="e.g. Toyota Aqua G, white"></label>
+    <label>Cars you're interested in<input name="cars" id="formCars" placeholder="e.g. Toyota Aqua, white"></label>
     <label>When do you need it?
       <select name="when"><option>As soon as possible</option><option>In 1–3 months</option><option>Just researching</option></select>
     </label>
@@ -296,7 +130,7 @@
     <p class="fine">By sending this you agree to us contacting you about your enquiry. See our <a href="#">privacy policy</a>.</p>
     <div class="form-done" id="formDone" hidden>
       <h3>Thanks, we've got it.</h3>
-      <p>We'll be in touch within one business day with what's available at auction.</p>
+      <p>We'll be in touch within one business day.</p>
     </div>
   </form>
 </section>
@@ -305,34 +139,35 @@
 
 <footer class="foot">
   <div class="foot-top">
-    <div>
-      <img class="foot-logo" src="img/logo.png" alt="Sky Noble International" width="350" height="186">
-      <p>Japanese imports for Victoria.</p>
-    </div>
+    <img class="foot-logo" src="img/logo.svg" alt="Sky Noble International" width="2800" height="1488">
     <div class="foot-cols">
-      <div><b>Contact</b><a href="tel:+61300000000">Phone to add</a><a href="mailto:hello@skynobleinternational.com">hello@skynobleinternational.com</a><span>Melbourne, Victoria</span></div>
-      <div><b>Site</b><a href="#catalog">Catalog</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
+      <div><b>Contact</b><a href="https://wa.me/61406926795" target="_blank" rel="noopener">WhatsApp 0406 926 795</a><a href="tel:+61406926795">Call 0406 926 795</a><a href="mailto:hello@skynobleinternational.com">hello@skynobleinternational.com</a><span>Melbourne, Victoria</span></div>
+      <div><b>Site</b><a href="#cars">Find your car</a><a href="guide.html">Importing &amp; VicRoads</a><a href="#how">How it works</a><a href="#delivered">Delivered cars</a><a href="#">Privacy policy</a></div>
     </div>
   </div>
-  <p class="legal">Sky Noble International · ABN to add · LMCT to add. Prices shown are indicative landed prices in AUD and depend on auction results, exchange rates and shipping. Your quote is confirmed in writing before you pay a deposit. Registration, stamp duty, TAC and insurance are quoted separately. Model eligibility is based on the SEVS register and can change.</p>
+  <p class="legal">Sky Noble International · ABN to add · LMCT to add. Budget groups are a guide only. Every car's price depends on its year, grade, kilometres, auction result, exchange rate and shipping, and is confirmed in writing before you pay a deposit. Registration, stamp duty, TAC and insurance are separate. Model eligibility is based on the SEVS register and can change.</p>
 </footer>
 
-<!-- Budget island: one persistent control for the whole site -->
+<a class="wa-float" href="https://wa.me/61406926795" target="_blank" rel="noopener" aria-label="WhatsApp Sky Noble on 0406 926 795">
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<!-- Budget pill: keeps the budget in reach while you scroll -->
 <div class="island" id="island" data-open="false">
   <button class="island-budget" id="islandBudget" aria-expanded="false" aria-controls="islandPanel">
-    <span class="muted">Budget</span><span class="mono" id="islandBudgetVal">Any budget</span>
+    <span class="muted">Budget</span><span class="mono" id="islandBudgetVal">$25,000</span>
   </button>
   <span class="island-sep" aria-hidden="true"></span>
-  <a class="island-fit" href="#catalog"><span class="mono" id="islandFit">0</span> <span id="islandFitWord">cars fit</span></a>
+  <a class="island-fit" href="#cars"><span class="mono" id="islandFit">0</span> cars</a>
   <span class="island-sep" aria-hidden="true"></span>
   <a class="island-list" href="#enquire">Shortlist <span class="count mono" id="islandCount">0</span></a>
   <div class="island-panel" id="islandPanel">
-    <span class="ip-label">Your budget, landed in Melbourne</span>
-    <div class="bands bands-dark" id="islandBands" role="radiogroup" aria-label="Budget"></div>
+    <span class="ip-label">My budget <output class="mono" id="islandPanelVal">$25,000</output></span>
+    <input type="range" id="islandRange" min="15000" max="120000" step="1000" value="25000" aria-label="Budget in Australian dollars">
   </div>
 </div>
 
-<!-- Model sheet -->
+<!-- Car panel -->
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sheetTitle" role="dialog" aria-modal="true">
   <button class="sheet-close" id="sheetClose" aria-label="Close">
@@ -341,7 +176,8 @@
   <div class="sheet-body" id="sheetBody"></div>
 </aside>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=5"></script>
+<script src="data-extra.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
